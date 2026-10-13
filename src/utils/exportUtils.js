@@ -32,13 +32,40 @@ export function downloadCSV(records, year, month) {
   document.body.removeChild(link);
 }
 
-export function downloadJSON(records) {
-  const data = JSON.stringify(records, null, 2);
+export function formatFullBackupData(leaves = [], snapshots = []) {
+  if (Array.isArray(snapshots) && snapshots.length > 0) {
+    return {
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      leaves,
+      snapshots
+    };
+  }
+  return leaves;
+}
+
+export function downloadJSON(records, snapshots = []) {
+  const payload = formatFullBackupData(records, snapshots);
+  const data = JSON.stringify(payload, null, 2);
   const blob = new Blob([data], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.setAttribute('href', url);
   link.setAttribute('download', `Sao_Luu_Lich_Nghi_${new Date().toISOString().slice(0, 10)}.json`);
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+export function downloadSingleSnapshotJSON(snapshot) {
+  if (!snapshot) return;
+  const data = JSON.stringify(snapshot, null, 2);
+  const blob = new Blob([data], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.setAttribute('href', url);
+  const filename = `Sao_Luu_Thang_${snapshot.monthKey || `${snapshot.year}_${snapshot.month}`}.json`;
+  link.setAttribute('download', filename);
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
