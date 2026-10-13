@@ -19,6 +19,7 @@ export default function App() {
 
   const {
     leaves,
+    snapshots,
     addLeave,
     updateLeave,
     deleteLeave,
@@ -26,7 +27,10 @@ export default function App() {
     getMonthHolidayBonus,
     setMonthHolidayBonus,
     importLeaves,
-    clearAllLeaves
+    clearAllLeaves,
+    createMonthlySnapshot,
+    deleteMonthlySnapshot,
+    restoreMonthFromSnapshot
   } = useLeaves();
 
   // Modal states
@@ -279,9 +283,15 @@ export default function App() {
       <BackupModal
         isOpen={isBackupOpen}
         leaves={leaves}
+        snapshots={snapshots}
+        currentYear={currentYear}
+        currentMonth={currentMonth}
         onClose={() => setIsBackupOpen(false)}
         onImport={importLeaves}
         onClearAll={clearAllLeaves}
+        onCreateSnapshot={createMonthlySnapshot}
+        onDeleteSnapshot={deleteMonthlySnapshot}
+        onRestoreSnapshot={restoreMonthFromSnapshot}
       />
     </div>
   );

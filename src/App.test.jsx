@@ -125,5 +125,23 @@ describe('App Integration', () => {
     expect(localStorage.getItem('leave_planner_show_lunar')).toBe('true');
     expect(toggleBtn).toHaveClass('active');
   });
+
+  it('opens BackupModal and allows manual snapshot creation of current month', () => {
+    render(<App />);
+
+    // Mở BackupModal qua nút trên Header
+    const backupBtn = screen.getByRole('button', { name: /Sao lưu \/ Nạp dữ liệu/i });
+    fireEvent.click(backupBtn);
+
+    expect(screen.getByText('Sao Lưu & Khôi Phục Dữ Liệu')).toBeInTheDocument();
+    expect(screen.getByText(/Lịch sử sao lưu theo tháng/i)).toBeInTheDocument();
+
+    // Bấm nút chốt sao lưu tháng hiện tại
+    const createSnapshotBtn = screen.getByRole('button', { name: /Chốt sao lưu tháng/i });
+    fireEvent.click(createSnapshotBtn);
+
+    // Snapshot mới xuất hiện
+    expect(screen.getByText('Thủ công', { selector: '.snapshot-badge' })).toBeInTheDocument();
+  });
 });
 
