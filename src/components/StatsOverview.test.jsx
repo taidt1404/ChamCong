@@ -20,9 +20,10 @@ describe('StatsOverview component', () => {
     expect(screen.getByText('2.5 ngày')).toBeInTheDocument();
     expect(screen.getByText('+1.5 CÔNG')).toBeInTheDocument();
     expect(screen.getByText(/Dương công/i)).toBeInTheDocument();
+    expect(screen.getByText('Hạng A')).toBeInTheDocument();
   });
 
-  it('renders negative balance (âm công) correctly', () => {
+  it('renders negative balance (âm công) correctly with rank B', () => {
     const data = {
       quota: 4.0,
       usedDays: 5.0,
@@ -37,6 +38,23 @@ describe('StatsOverview component', () => {
     expect(screen.getByText('5.0 ngày')).toBeInTheDocument();
     expect(screen.getByText('-1.0 CÔNG')).toBeInTheDocument();
     expect(screen.getByText(/Âm công/i)).toBeInTheDocument();
+    expect(screen.getByText('Hạng B')).toBeInTheDocument();
+  });
+
+  it('renders rank C when balance is -4.0 or lower', () => {
+    const data = {
+      quota: 4.0,
+      usedDays: 8.0,
+      balance: -4.0,
+      status: 'negative',
+      morningCount: 0,
+      afternoonCount: 0,
+      fullCount: 8
+    };
+
+    render(<StatsOverview balanceData={data} />);
+    expect(screen.getByText('-4.0 CÔNG')).toBeInTheDocument();
+    expect(screen.getByText('Hạng C')).toBeInTheDocument();
   });
 
   it('renders holiday bonus info and triggers edit holiday callback', () => {

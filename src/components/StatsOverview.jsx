@@ -1,4 +1,5 @@
 import React from 'react';
+import { getWorkRank } from '../utils/calendarUtils';
 
 export default function StatsOverview({ balanceData, onEditHolidayQuota }) {
   const {
@@ -6,11 +7,14 @@ export default function StatsOverview({ balanceData, onEditHolidayQuota }) {
     usedDays,
     balance,
     status,
+    rank: providedRank,
     morningCount,
     afternoonCount,
     fullCount,
     holidayBonus = 0
   } = balanceData;
+
+  const rank = providedRank || getWorkRank(balance);
 
   const getStatusBadge = () => {
     if (status === 'positive') {
@@ -81,7 +85,10 @@ export default function StatsOverview({ balanceData, onEditHolidayQuota }) {
       <div className={`stat-card stat-card-highlight ${statusInfo.badgeClass}`}>
         <div className="stat-badge-header">
           <span className="stat-label">Trạng Thái Công</span>
-          <span className="status-pill">{statusInfo.label}</span>
+          <div className="stat-badges-group">
+            <span className={`rank-pill rank-${rank.toLowerCase()}`}>Hạng {rank}</span>
+            <span className="status-pill">{statusInfo.label}</span>
+          </div>
         </div>
         <div className="stat-value highlight-value">{statusInfo.valueDisplay}</div>
         <span className="stat-desc">{statusInfo.sub}</span>

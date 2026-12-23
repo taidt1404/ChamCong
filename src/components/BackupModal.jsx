@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { downloadJSON, downloadSingleSnapshotJSON } from '../utils/exportUtils';
-import { formatDate, SESSION_LABELS } from '../utils/calendarUtils';
+import { formatDate, getWorkRank, SESSION_LABELS } from '../utils/calendarUtils';
 
 export default function BackupModal({
   isOpen,
@@ -147,6 +147,14 @@ export default function BackupModal({
                           >
                             Tồn: <strong>{(snap.summary?.balance ?? 0) > 0 ? `+${snap.summary.balance}` : snap.summary?.balance ?? 0}c</strong>
                           </span>
+                          {(() => {
+                            const snapRank = getWorkRank(snap.summary?.balance ?? 0);
+                            return (
+                              <span className={`summary-pill rank-pill rank-${snapRank.toLowerCase()}`}>
+                                Hạng {snapRank}
+                              </span>
+                            );
+                          })()}
                         </div>
 
                         <div className="snapshot-actions">

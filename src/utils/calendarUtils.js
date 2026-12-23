@@ -55,11 +55,25 @@ export function calculateMonthlyBalance(records, year, month, holidayBonus = 0) 
     usedDays: Number(usedDays.toFixed(1)),
     balance,
     status,
+    rank: getWorkRank(balance),
     records: monthRecords,
     morningCount,
     afternoonCount,
     fullCount
   };
+}
+
+/**
+ * Xếp loại hạng công theo số dư công (balance):
+ * - Hạng A: đủ công hoặc dương công (balance >= 0)
+ * - Hạng B: âm nửa công trở đi đến trước âm 4 công (-4 < balance < 0)
+ * - Hạng C: âm 4 công trở đi (balance <= -4)
+ */
+export function getWorkRank(balance) {
+  const value = Number(balance) || 0;
+  if (value >= 0) return 'A';
+  if (value > -4) return 'B';
+  return 'C';
 }
 
 export function getDaysInMonth(year, month) {

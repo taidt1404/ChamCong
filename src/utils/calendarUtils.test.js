@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { getDaysInMonth, getLeaveDays, calculateMonthlyBalance, formatDate } from './calendarUtils';
+import { getDaysInMonth, getLeaveDays, calculateMonthlyBalance, getWorkRank, formatDate } from './calendarUtils';
 
 describe('calendarUtils', () => {
   it('converts session to correct work days', () => {
@@ -70,5 +70,15 @@ describe('calendarUtils', () => {
     expect(result.usedDays).toBe(4.0);
     expect(result.balance).toBe(2.0); // 6.0 - 4.0 = +2.0
     expect(result.status).toBe('positive');
+    expect(result.rank).toBe('A');
+  });
+
+  it('ranks work balance correctly (A for >= 0, B for -0.5..-3.5, C for <= -4)', () => {
+    expect(getWorkRank(2.5)).toBe('A');
+    expect(getWorkRank(0)).toBe('A');
+    expect(getWorkRank(-0.5)).toBe('B');
+    expect(getWorkRank(-3.5)).toBe('B');
+    expect(getWorkRank(-4)).toBe('C');
+    expect(getWorkRank(-5.5)).toBe('C');
   });
 });
